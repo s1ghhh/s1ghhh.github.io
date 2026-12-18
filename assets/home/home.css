@@ -113,7 +113,7 @@ body { position: relative; }
 .topo-base { background: linear-gradient(180deg,
   color-mix(in srgb, var(--ink) 9%, transparent) 0, color-mix(in srgb, var(--ink) 9%, transparent) 560px,
   color-mix(in srgb, var(--ink) 4.5%, transparent) 1100px, color-mix(in srgb, var(--ink) 4.5%, transparent) 100%); }
-.topo-lit { background: radial-gradient(320px circle at var(--mx) var(--my), color-mix(in srgb, var(--sage) 80%, transparent), transparent 70%); }
+.topo-lit { background: radial-gradient(300px circle at var(--mx) var(--my), color-mix(in srgb, var(--sage) 42%, transparent), transparent 70%); }
 
 /* soft glow behind the portrait */
 .backdrop { position: absolute; z-index: -1; top: -80px; bottom: -40px; left: 50%; width: 100vw; transform: translateX(-50%); overflow: hidden; pointer-events: none; }
