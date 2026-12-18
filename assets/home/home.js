@@ -30,6 +30,22 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  // dot-grid spotlight follows the pointer inside the hero
+  var hero = document.querySelector('.hero');
+  var backdrop = document.querySelector('.backdrop');
+  if (hero && backdrop && window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+    var raf = 0;
+    hero.addEventListener('pointermove', function (e) {
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        var r = backdrop.getBoundingClientRect();
+        backdrop.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        backdrop.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        raf = 0;
+      });
+    });
+  }
+
   // reveal on scroll
   var items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {

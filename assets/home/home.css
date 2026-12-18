@@ -103,15 +103,21 @@ code { font-family: var(--mono); font-size: .86em; background: var(--bg-2); padd
 /* ---------- hero ---------- */
 main { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
 .hero { position: relative; padding: 72px 0 40px; }
-.blobs { position: absolute; inset: -40px -10vw 0; z-index: -1; overflow: hidden; pointer-events: none; filter: blur(60px); opacity: .55; }
-.blobs span { position: absolute; border-radius: 50%; }
-.blobs .b1 { width: 420px; height: 420px; background: var(--sage); top: -60px; left: 2%; animation: float1 22s ease-in-out infinite; }
-.blobs .b2 { width: 360px; height: 360px; background: var(--rose); top: 40px; right: 6%; animation: float2 26s ease-in-out infinite; }
-.blobs .b3 { width: 300px; height: 300px; background: var(--sand); bottom: -40px; left: 38%; animation: float3 30s ease-in-out infinite; }
-.blobs .b4 { width: 240px; height: 240px; background: var(--blue); top: 200px; left: 18%; animation: float2 34s ease-in-out infinite reverse; }
-@keyframes float1 { 50% { transform: translate(80px, 60px) scale(1.12); } }
-@keyframes float2 { 50% { transform: translate(-70px, 50px) scale(.9); } }
-@keyframes float3 { 50% { transform: translate(40px, -60px) scale(1.15); } }
+/* backdrop: fine dot grid that fades at the edges, a brighter spotlight near the cursor, one soft glow */
+.backdrop { position: absolute; z-index: -1; top: -80px; bottom: -40px; left: 50%; width: 100vw; transform: translateX(-50%); overflow: hidden; pointer-events: none; --mx: 30%; --my: 45%; }
+.dots { position: absolute; inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 22%, transparent) 1px, transparent 0);
+  background-size: 22px 22px;
+  -webkit-mask: radial-gradient(ellipse 70% 75% at 50% 40%, #000 20%, transparent 75%);
+          mask: radial-gradient(ellipse 70% 75% at 50% 40%, #000 20%, transparent 75%); }
+.dots-lit { background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--sage) 85%, var(--ink)) 1.1px, transparent 0);
+  -webkit-mask: radial-gradient(260px circle at var(--mx) var(--my), #000, transparent 70%);
+          mask: radial-gradient(260px circle at var(--mx) var(--my), #000, transparent 70%);
+  opacity: .55; transition: opacity .4s ease; }
+.glow { position: absolute; width: 560px; height: 560px; left: calc(50% - 560px); top: 70px; border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--sage) 30%, transparent), transparent 68%);
+  animation: breathe 12s ease-in-out infinite; }
+@keyframes breathe { 50% { transform: scale(1.08); opacity: .75; } }
 
 .hero-inner { display: grid; grid-template-columns: 260px 1fr; gap: 56px; align-items: center; }
 .portrait { position: relative; width: 260px; aspect-ratio: 1; }
@@ -248,6 +254,7 @@ h1 em { font-style: italic; font-weight: 300; background: linear-gradient(100deg
 
 /* ---------- responsive ---------- */
 @media (max-width: 860px) {
+  .glow { left: -160px; top: -40px; }
   .hero-inner { grid-template-columns: 1fr; gap: 32px; justify-items: start; }
   .portrait { width: 200px; }
   .pub { grid-template-columns: 1fr; gap: 18px; }
