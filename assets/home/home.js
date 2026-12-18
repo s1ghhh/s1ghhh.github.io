@@ -43,30 +43,16 @@
     items.forEach(function (el) { el.classList.add('in'); });
   }
 
-  // show earlier news
+  // expand / collapse (earlier news, other publications)
   document.querySelectorAll('.show-more').forEach(function (btn) {
-    var list = document.querySelector(btn.getAttribute('data-target'));
+    var target = document.querySelector(btn.getAttribute('data-target'));
     var label = btn.querySelector('span');
     btn.addEventListener('click', function () {
-      var open = list.classList.toggle('expanded');
+      var open = btn.getAttribute('aria-expanded') !== 'true';
+      if (target.hasAttribute('hidden') || target.classList.contains('others')) target.hidden = !open;
+      else target.classList.toggle('expanded', open);
       btn.setAttribute('aria-expanded', open);
-      label.textContent = open ? 'Show less' : 'Show earlier news';
+      label.textContent = btn.getAttribute(open ? 'data-open' : 'data-closed');
     });
   });
-
-  // rotating word in the tagline
-  var word = document.querySelector('.rot-word');
-  var words = ['faster', 'leaner', 'auditable', 'spatially aware', 'streaming'];
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (word && !reduce) {
-    var i = 0;
-    setInterval(function () {
-      word.classList.add('out');
-      setTimeout(function () {
-        i = (i + 1) % words.length;
-        word.textContent = words[i];
-        word.classList.remove('out');
-      }, 350);
-    }, 2600);
-  }
 })();
