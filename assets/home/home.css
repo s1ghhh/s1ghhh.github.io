@@ -103,19 +103,22 @@ code { font-family: var(--mono); font-size: .86em; background: var(--bg-2); padd
 /* ---------- hero ---------- */
 main { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
 .hero { position: relative; padding: 72px 0 40px; }
-/* backdrop: fine dot grid that fades at the edges, a brighter spotlight near the cursor, one soft glow */
-.backdrop { position: absolute; z-index: -1; top: -80px; bottom: -40px; left: 50%; width: 100vw; transform: translateX(-50%); overflow: hidden; pointer-events: none; --mx: 30%; --my: 45%; }
-.dots { position: absolute; inset: 0;
-  background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 22%, transparent) 1px, transparent 0);
-  background-size: 22px 22px;
-  -webkit-mask: radial-gradient(ellipse 70% 75% at 50% 40%, #000 20%, transparent 75%);
-          mask: radial-gradient(ellipse 70% 75% at 50% 40%, #000 20%, transparent 75%); }
-.dots-lit { background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--sage) 85%, var(--ink)) 1.1px, transparent 0);
-  -webkit-mask: radial-gradient(260px circle at var(--mx) var(--my), #000, transparent 70%);
-          mask: radial-gradient(260px circle at var(--mx) var(--my), #000, transparent 70%);
-  opacity: .55; transition: opacity .4s ease; }
+/* page-wide contour lines: clearer around the hero, fainter further down; sage near the cursor */
+body { position: relative; }
+.topo { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; --mx: -999px; --my: -999px; }
+.topo-base, .topo-lit { position: absolute; inset: 0;
+  -webkit-mask-image: url("/images/bg/topo.svg"); mask-image: url("/images/bg/topo.svg");
+  -webkit-mask-size: 1600px 1600px; mask-size: 1600px 1600px;
+  -webkit-mask-position: center top; mask-position: center top; }
+.topo-base { background: linear-gradient(180deg,
+  color-mix(in srgb, var(--ink) 9%, transparent) 0, color-mix(in srgb, var(--ink) 9%, transparent) 560px,
+  color-mix(in srgb, var(--ink) 4.5%, transparent) 1100px, color-mix(in srgb, var(--ink) 4.5%, transparent) 100%); }
+.topo-lit { background: radial-gradient(320px circle at var(--mx) var(--my), color-mix(in srgb, var(--sage) 80%, transparent), transparent 70%); }
+
+/* soft glow behind the portrait */
+.backdrop { position: absolute; z-index: -1; top: -80px; bottom: -40px; left: 50%; width: 100vw; transform: translateX(-50%); overflow: hidden; pointer-events: none; }
 .glow { position: absolute; width: 560px; height: 560px; left: calc(50% - 560px); top: 70px; border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--sage) 30%, transparent), transparent 68%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--sage) 30%, transparent), transparent 66%);
   animation: breathe 12s ease-in-out infinite; }
 @keyframes breathe { 50% { transform: scale(1.08); opacity: .75; } }
 

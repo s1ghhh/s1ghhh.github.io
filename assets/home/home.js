@@ -30,17 +30,16 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // dot-grid spotlight follows the pointer inside the hero
-  var hero = document.querySelector('.hero');
-  var backdrop = document.querySelector('.backdrop');
-  if (hero && backdrop && window.matchMedia && window.matchMedia('(hover: hover)').matches) {
-    var raf = 0;
-    hero.addEventListener('pointermove', function (e) {
+  // contour lines light up around the pointer
+  var topo = document.querySelector('.topo');
+  if (topo && window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+    var raf = 0, px = 0, py = 0;
+    document.addEventListener('pointermove', function (e) {
+      px = e.pageX; py = e.pageY;
       if (raf) return;
       raf = requestAnimationFrame(function () {
-        var r = backdrop.getBoundingClientRect();
-        backdrop.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        backdrop.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        topo.style.setProperty('--mx', px + 'px');
+        topo.style.setProperty('--my', py + 'px');
         raf = 0;
       });
     });
