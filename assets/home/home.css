@@ -238,6 +238,35 @@ h1 em { font-style: italic; font-weight: 300; background: linear-gradient(100deg
 .award h3 { margin: 14px 0 6px; font: 500 21px/1.25 var(--serif); }
 .award p { margin: 0; color: var(--muted); font-size: 14px; }
 
+/* experience */
+.xp { list-style: none; margin: 0; padding: 0; position: relative; }
+.xp::before { content: ""; position: absolute; left: 160px; top: 8px; bottom: 8px; width: 1px; background: linear-gradient(180deg, var(--line), transparent); }
+.xp-item { display: grid; grid-template-columns: 172px 1fr; gap: 28px; position: relative; padding-bottom: 16px; }
+.xp-item::before { content: ""; position: absolute; left: 156px; top: 30px; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+.xp-item time { font: 500 12.5px/1.4 var(--mono); color: var(--muted); padding-top: 26px; }
+.xp-card { display: flex; gap: 16px; align-items: center; padding: 14px 20px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
+.xp-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.xp-mark { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; font: 500 19px/1 var(--serif); color: var(--ink); background: color-mix(in srgb, var(--accent) 32%, var(--surface)); }
+.xp-card h3 { margin: 0; font: 500 19px/1.3 var(--serif); }
+.xp-card p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+.xp-card .xp-who { color: var(--muted); font-size: 13.5px; margin-bottom: 6px; }
+
+/* education */
+.edu { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.edu-card { position: relative; overflow: hidden; padding: 24px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.edu-card::after { content: ""; position: absolute; width: 160px; height: 160px; border-radius: 50%; right: -60px; top: -60px; background: var(--accent); opacity: .22; }
+.edu-card h3 { margin: 14px 0 6px; font: 500 21px/1.25 var(--serif); }
+.edu-card p { margin: 0; color: var(--ink-2); font-size: 15px; }
+.edu-card .edu-sub { color: var(--muted); font-size: 14px; margin-top: 2px; }
+
+/* service */
+.service { padding: 8px 24px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.svc-row { display: grid; grid-template-columns: 180px 1fr; gap: 20px; align-items: baseline; padding: 16px 0; }
+.svc-row + .svc-row { border-top: 1px dashed var(--line); }
+.svc-row h3 { margin: 0; font: 500 17px/1.3 var(--serif); }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { padding: 5px 12px; border-radius: 999px; font-size: 13.5px; color: var(--ink-2); background: color-mix(in srgb, var(--sage) 14%, transparent); border: 1px solid color-mix(in srgb, var(--sage) 28%, transparent); }
+
 /* footer */
 .footer { max-width: 1080px; margin: 80px auto 0; padding: 32px 16px 48px; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: 13.5px; }
 .visitor-map { width: 260px; max-width: 100%; margin: 0 auto 16px; opacity: .85; }
@@ -262,6 +291,7 @@ h1 em { font-style: italic; font-weight: 300; background: linear-gradient(100deg
   .portrait { width: 200px; }
   .pub { grid-template-columns: 1fr; gap: 18px; }
   .awards { grid-template-columns: 1fr; }
+  .edu { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   .nav { gap: 10px; }
@@ -282,5 +312,12 @@ h1 em { font-style: italic; font-weight: 300; background: linear-gradient(100deg
   .pub { padding: 14px; }
   .others { padding: 20px 16px 6px; }
   .year-group { grid-template-columns: 1fr; gap: 6px; }
+  .xp::before { left: 6px; }
+  .xp-item { grid-template-columns: 1fr; gap: 6px; padding-left: 26px; }
+  .xp-item::before { left: 2px; top: 4px; }
+  .xp-item time { padding-top: 0; }
+  .xp-card { padding: 14px; }
+  .service { padding: 4px 16px; }
+  .svc-row { grid-template-columns: 1fr; gap: 10px; }
 }
 .note { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
